@@ -1,47 +1,55 @@
 export type ProductProps = {
-    id: string;
-    name: string;
-    price: number;
-    quantity: number;
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
 };
 
 export class Product {
-    private constructor(private props: ProductProps) {}
+  private constructor(private props: ProductProps) {
+    this.validate(props);
+  }
 
-    public static create(name: string, price: number) {
-        return new Product({
-            id: crypto.randomUUID().toString(),
-            name,
-            price,
-            quantity: 0,
-        });
+  private validate(props: ProductProps) {
+    if (!props.name || !props.price) {
+      throw new Error('Name and price is required.');
     }
+  }
 
-    public static with(props: ProductProps) {
-        return new Product(props);
-    }
+  public static create(name: string, price: number) {
+    return new Product({
+      id: crypto.randomUUID().toString(),
+      name,
+      price,
+      quantity: 0,
+    });
+  }
 
-    public get id() {
-        return this.props.id;
-    }
+  public static with(props: ProductProps) {
+    return new Product(props);
+  }
 
-    public get name(){
-        return this.props.name;
-    }
+  public get id() {
+    return this.props.id;
+  }
 
-    public get price(){
-        return this.props.price;
-    }
+  public get name() {
+    return this.props.name;
+  }
 
-    public get quantity(){
-        return this.props.quantity;
-    }
+  public get price() {
+    return this.props.price;
+  }
 
-    public increaseQuantity(quantity: number){
-        this.props.quantity += quantity;
-    }
+  public get quantity() {
+    return this.props.quantity;
+  }
 
-    public decreaseQuantity(quantity: number){
-        this.props.quantity -= quantity;
-    }
+  public increaseQuantity(quantity: number) {
+    this.props.quantity += quantity;
+  }
+
+  public decreaseQuantity(quantity: number) {
+    this.props.quantity -= quantity;
+  }
 }
